@@ -21,13 +21,17 @@ crescimento_pib_nominal = st.sidebar.slider("Crescimento Nominal do PIB (%)", mi
 
 @st.cache_data
 def carregar_dados_orcamentais(pib_nom: float):
-    dados = {
-        "Rubrica": ["IRS", "IVA", "IRC", "ISP (Combustíveis)", "Despesa com Pessoal", "Aquisição de Bens e Serviços", "Prestações Sociais"],
+        dados = {
+        "Rubrica": [
+            "IRS", "IVA", "IRC", "ISP (Combustíveis)", 
+            "Despesa com Pessoal", "Aquisição de Bens e Serviços", "Prestações Sociais"
+        ],
         "Tipo": ["Receita", "Receita", "Receita", "Receita", "Despesa", "Despesa", "Despesa"],
-        "Executado_Ano_Anterior": [14200, 19800, 6900, 3150, 21100, 9100, 31800],
-        "Executado_Atual": [15350, 21200, 7450, 3250, 22450, 9750, 33900],
-        "Meta_Orcamento_Estado": [15100, 21000, 7500, 3300, 22600, 9800, 34000]
+        "Executado_Ano_Anterior": list((14200, 19800, 6900, 3150, 21100, 9100, 31800)),
+        "Executado_Atual": list((15350, 21200, 7450, 3250, 22450, 9750, 33900)),
+        "Meta_Orcamento_Estado": list((15100, 21000, 7500, 3300, 22600, 9800, 34000))
     }
+
     df = pd.DataFrame(dados)
     df["Variacao_Homologa_%"] = ((df["Executado_Atual"] - df["Executado_Ano_Anterior"]) / df["Executado_Ano_Anterior"]) * 100
     df["Desvio_Meta_M€"] = df["Executado_Atual"] - df["Meta_Orcamento_Estado"]
