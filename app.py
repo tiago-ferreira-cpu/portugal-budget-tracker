@@ -24,8 +24,8 @@ def carregar_dados_orcamentais(pib_nom: float):
     dados = {
         "Rubrica": ["IRS", "IVA", "IRC", "ISP (Combustíveis)", "Despesa com Pessoal", "Aquisição de Bens e Serviços", "Prestações Sociais"],
         "Tipo": ["Receita", "Receita", "Receita", "Receita", "Despesa", "Despesa", "Despesa"],
-        "Executado_Ano_Anterior":,
-        "Executado_Atual":,
+        "Executado_Ano_Anterior": [14200, 19800, 6900, 3150, 21100, 9100, 31800],
+        "Executado_Atual": [15350, 21200, 7450, 3250, 22450, 9750, 33900],
         "Meta_Orcamento_Estado": [15100, 21000, 7500, 3300, 22600, 9800, 34000]
     }
     df = pd.DataFrame(dados)
